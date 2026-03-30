@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="107">
+    <version>1.0.0.0</version>
+	<author><![CDATA[Courseplay.devTeam]]></author>
+	<title>
+		<en>Tool Position Saver</en>
+		<jp>ツールポジションセーバー</jp>
+	</title>
+
+    <description>
+        <en>
+		<![CDATA[Tool Position Saver - Save up to 4 Positions!
+
+This mod allows you to save up to 4 positions, if at least one vehicle or implement has active mouse controls.
+For example a wheel loader with a shovel, a conveyor belt of a beet harvester or a forklift and so on.
+
+With set position X, you can save the current position to the corresponding slot.
+With play position, the corresponding slot will be played.
+
+With switch mode you change the input mode to setting, playing positions or to deleting positions.
+
+For bugs and feedback, please visit https://github.com/Courseplay/ToolPositionSaver_FS25/ .
+
+Default keybinds are:
+
+Set/Play/Delete position 1:
+Left Control + 1
+
+Set/Play/Delete position 2:
+Left Control + 2
+
+Set/Play/Delete position 3:
+Left Control + 3
+
+Set/Play/Delete position 4:
+Left Control + 4
+
+Changes mode between save/play and delte for the postitions:
+Left Control + 5
+
+Toggle show keybinds:
+Left Control + 6
+
+]]>
+		</en>
+        <de>
+		<![CDATA[Tool Position Saver - Speicher bis zu 4 Positionen!
+
+Mit dieser Mod könnt ihr bis zu 4 Positionen für Fahrzeuge mit einer Maussteuerung speichern.
+Sei es ein Radlader mit einer Schaufel, das Förderband eines Rübenernters für verschiedene Trailer oder der Gabelstapler für verschiedene Paletten und höhen.
+
+Mit Setze Position X, speichert ihr die aktuell angefahrene Position auf den jeweiligen Slot.
+Mit Fahre Position X an, wird die jeweilige Position angefahren.
+
+Durch das Umschalten (Ändert Modus) lassen sich einzelne Positionen löschen und nach dem Zurückschalten neu belegen.
+
+Bei Problemen und Anregungen, schaut bitte unter https://github.com/Courseplay/ToolPositionSaver_FS25/ vorbei.
+
+Standarttastenbelegung:
+
+Setze/Fahre/Lösche Position 1:
+Steuerung Links + 1
+
+Setze/Fahre/Lösche Position 2:
+Steuerung Links + 2
+
+Setze/Fahre/Lösche Position 3:
+Steuerung Links + 3
+
+Setze/Fahre/Lösche Position 4:
+Steuerung Links + 4
+
+Ändert den Modus zwischen speichern/anfahren und löschen der Positionen:
+Steuerung Links + 5
+
+Tastenbelegung ein-/ausblenden:
+Steuerung Links + 6
+
+]]>
+		</de>
+    </description>
+
+	<iconFilename>Icon_ToolPositionSaver.dds</iconFilename>
+    <multiplayer supported="true" />
+
+	<specializations>
+        <specialization name="toolPositionSaver"                   className="ToolPositionSaver"                   filename="ToolPositionSaver.lua" />
+    </specializations>
+
+		<inputBinding>
+		<actionBinding action="TPS_POSITION_1">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_1" />
+		</actionBinding>
+		<actionBinding action="TPS_POSITION_2">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_2" />
+		</actionBinding>
+		<actionBinding action="TPS_POSITION_3">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_3" />
+		</actionBinding>
+		<actionBinding action="TPS_POSITION_4">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_4" />
+		</actionBinding>
+		<actionBinding action="TPS_CHANGE_MODE">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_5" />
+		</actionBinding>
+		<actionBinding action="TPS_SHOW_KEYBINDING">
+			<binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_6" />
+		</actionBinding>
+    </inputBinding>	
+
+	<actions>
+		<action name="TPS_POSITION_1" />
+		<action name="TPS_POSITION_2" />
+		<action name="TPS_POSITION_3" />
+		<action name="TPS_POSITION_4" />
+		<action name="TPS_CHANGE_MODE" />
+		<action name="TPS_SHOW_KEYBINDING" />
+	</actions>
+
+	<l10n>	
+		<text name="TPS_SET_POSITION"><de>TPS: Setze Position %d</de><en>TPS: Set position %d</en><jp>ツールポジション%d(セーブ)</jp></text>	
+		<text name="TPS_PLAY_POSITION"><de>TPS: Fahre Position %d an.</de><en>TPS: Play position %d.</en><jp>ツールポジション%d(ロード)</jp></text>	
+		<text name="TPS_RESET_POSITION"><de>TPS: Positionen %d zurücksetzen.</de><en>TPS: Reset positions %d.</en><jp>ツールポジション %d (リセット)</jp></text>
+		<text name="TPS_MODE_SET_PLAY"><de>TPS: Ändert Modus(Setzen/anfahren).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+		<text name="TPS_MODE_RESET"><de>TPS: Ändert Modus(Zurücksetzen).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+		
+		<text name="TPS_MODE_CHANGED_TO_SET_PLAY"><de>TPS: Modus auf Setzen/anfahren geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+		<text name="TPS_MODE_CHANGED_TO_RESET"><de>TPS: Modus auf reset geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+
+		<text name="TPS_KEYBINDINGS_VISIBLE"><de>TPS: Tastenbelegung %s</de><en>TPS: %s keybindings</en><jp>ツールポジション キー %s</jp></text>
+		<text name="TPS_KEYBINDINGS_ACTIVATED"><de>ausblenden</de><en>Show</en><jp>表示</jp></text>
+		<text name="TPS_KEYBINDINGS_DEACTIVATED"><de>anzeigen</de><en>Hide</en><jp>非表示</jp></text>
+
+		<text name="input_TPS_POSITION_1"><de>TPS: Anfahren oder Setzen der 1 Position.</de><en>TPS: Play or set the 1 position.</en><jp>ツールポジション1 セーブ/ロード</jp></text>
+		<text name="input_TPS_POSITION_2"><de>TPS: Anfahren oder Setzen der 2 Position.</de><en>TPS: Play or set the 2 position.</en><jp>ツールポジション2 セーブ/ロード</jp></text>
+		<text name="input_TPS_POSITION_3"><de>TPS: Anfahren oder Setzen der 3 Position.</de><en>TPS: Play or set the 3 position.</en><jp>ツールポジション3 セーブ/ロード</jp></text>
+		<text name="input_TPS_POSITION_4"><de>TPS: Anfahren oder Setzen der 4 Position.</de><en>TPS: Play or set the 4 position.</en><jp>ツールポジション4 セーブ/ロード</jp></text>	
+		<text name="input_TPS_CHANGE_MODE"><de>TPS: Ändert ausgewählten Modus.</de><en>TPS: Changes mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+		<text name="input_TPS_SHOW_KEYBINDING"><de>TPS: Tastenbelegung ein-/ausblenden.</de><en>TPS: Toggle show Keybind.</en><jp>ツールポジション:キーバインド表示/非表示</jp></text>
+	</l10n>
+	
+</modDesc>
