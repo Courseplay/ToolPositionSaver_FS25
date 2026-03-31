@@ -76,7 +76,7 @@ Steuerung Links + 6
 		</de>
     </description>
 
-	<iconFilename>Icon_ToolPositionSaver.dds</iconFilename>
+	<iconFilename>icon_ToolPositionSaver.dds</iconFilename>
     <multiplayer supported="true" />
 
 	<specializations>
