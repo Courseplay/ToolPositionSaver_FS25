@@ -19,8 +19,6 @@ With play position, the corresponding slot will be played.
 
 With switch mode you change the input mode to setting, playing positions or to deleting positions.
 
-For bugs and feedback, please visit https://github.com/Courseplay/ToolPositionSaver_FS25/ .
-
 Default keybinds are:
 
 Set/Play/Delete position 1:
@@ -53,8 +51,6 @@ Mit Setze Position X, speichert ihr die aktuell angefahrene Position auf den jew
 Mit Fahre Position X an, wird die jeweilige Position angefahren.
 
 Durch das Umschalten (Ändert Modus) lassen sich einzelne Positionen löschen und nach dem Zurückschalten neu belegen.
-
-Bei Problemen und Anregungen, schaut bitte unter https://github.com/Courseplay/ToolPositionSaver_FS25/ vorbei.
 
 Standarttastenbelegung:
 
