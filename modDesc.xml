@@ -8,8 +8,8 @@
 	</title>
 
     <description>
-        <en>
-		<![CDATA[Tool Position Saver - Save up to 4 Positions!
+<en>
+<![CDATA[Tool Position Saver - Save up to 4 Positions!
 
 This mod allows you to save up to 4 positions, if at least one vehicle or implement has active mouse controls.
 For example a wheel loader with a shovel, a conveyor belt of a beet harvester or a forklift and so on.
@@ -40,41 +40,41 @@ Toggle show keybinds:
 Left Control + 6
 
 ]]>
-		</en>
-        <de>
-		<![CDATA[Tool Position Saver - Speicher bis zu 4 Positionen!
+</en>
+<de>
+<![CDATA[Werkzeugposition-Speicherung - Speicher bis zu 4 Positionen!
 
-Mit dieser Mod könnt ihr bis zu 4 Positionen für Fahrzeuge mit einer Maussteuerung speichern.
-Sei es ein Radlader mit einer Schaufel, das Förderband eines Rübenernters für verschiedene Trailer oder der Gabelstapler für verschiedene Paletten und höhen.
+Mit diesem Mod kannst du bis zu 4 Positionen speichern, sofern mindestens ein Fahrzeug oder Anbaugerät über aktive Maussteuerung verfügt.
+Beispiele hierfür sind ein Radlader mit Schaufel, das Förderband einer Rübenroder oder ein Gabelstapler und so weiter.
 
-Mit Setze Position X, speichert ihr die aktuell angefahrene Position auf den jeweiligen Slot.
-Mit Fahre Position X an, wird die jeweilige Position angefahren.
+Mit „Position X festlegen“ kannst du die aktuelle Position im entsprechenden Speicherplatz speichern.
+Mit „Position abspielen“ wird der entsprechende Speicherplatz abgespielt.
 
-Durch das Umschalten (Ändert Modus) lassen sich einzelne Positionen löschen und nach dem Zurückschalten neu belegen.
+Mit „Modus wechseln“ wechselst du den Eingabemodus zu „Einstellungen“, „Positionen abspielen“ oder „Positionen löschen“.
 
-Standarttastenbelegung:
+Standard-Tastenbelegungen:
 
-Setze/Fahre/Lösche Position 1:
-Steuerung Links + 1
+Position 1 festlegen/abspielen/löschen:
+Linke Strg-Taste + 1
 
-Setze/Fahre/Lösche Position 2:
-Steuerung Links + 2
+Position 2 festlegen/abspielen/löschen:
+Linke Strg-Taste + 2
 
-Setze/Fahre/Lösche Position 3:
-Steuerung Links + 3
+Position 3 festlegen/abspielen/löschen:
+Linke Strg-Taste + 3
 
-Setze/Fahre/Lösche Position 4:
-Steuerung Links + 4
+Position 4 festlegen/abspielen/löschen:
+Linke Strg-Taste + 4
 
-Ändert den Modus zwischen speichern/anfahren und löschen der Positionen:
-Steuerung Links + 5
+Wechselt zwischen den Modi „Speichern/Wiedergeben“ und „Löschen“ für die Positionen:
+Linke Strg-Taste + 5
 
 Tastenbelegung ein-/ausblenden:
-Steuerung Links + 6
+Linke Strg-Taste + 6
 
 ]]>
-		</de>
-    </description>
+</de>
+</description>
 
 	<iconFilename>icon_ToolPositionSaver.dds</iconFilename>
     <multiplayer supported="true" />
@@ -113,26 +113,26 @@ Steuerung Links + 6
 		<action name="TPS_SHOW_KEYBINDING" />
 	</actions>
 
-	<l10n>	
-		<text name="TPS_SET_POSITION"><de>TPS: Setze Position %d</de><en>TPS: Set position %d</en><jp>ツールポジション%d(セーブ)</jp></text>	
-		<text name="TPS_PLAY_POSITION"><de>TPS: Fahre Position %d an.</de><en>TPS: Play position %d.</en><jp>ツールポジション%d(ロード)</jp></text>	
-		<text name="TPS_RESET_POSITION"><de>TPS: Positionen %d zurücksetzen.</de><en>TPS: Reset positions %d.</en><jp>ツールポジション %d (リセット)</jp></text>
-		<text name="TPS_MODE_SET_PLAY"><de>TPS: Ändert Modus(Setzen/anfahren).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
-		<text name="TPS_MODE_RESET"><de>TPS: Ändert Modus(Zurücksetzen).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
-		
-		<text name="TPS_MODE_CHANGED_TO_SET_PLAY"><de>TPS: Modus auf Setzen/anfahren geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
-		<text name="TPS_MODE_CHANGED_TO_RESET"><de>TPS: Modus auf reset geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+<l10n>
+<text name="TPS_SET_POSITION"><de>TPS: Position festlegen %d</de><en>TPS: Set position %d</en><jp>ツールポジション%d(セーブ)</jp></text>
+<text name="TPS_PLAY_POSITION"><de>TPS: Position abspielen %d </de><en>TPS: Play position %d.</en><jp>ツールポジション%d(ロード)</jp></text>
+<text name="TPS_RESET_POSITION"><de>TPS: Positionen zurücksetzen %d </de><en>TPS: Reset positions %d.</en><jp>ツールポジション %d (リセット)</jp></text>
+<text name="TPS_MODE_SET_PLAY"><de>TPS: Modus ändern (festlegen/abspielen).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+<text name="TPS_MODE_RESET"><de>TPS: Modus ändern(Zurücksetzen).</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
 
-		<text name="TPS_KEYBINDINGS_VISIBLE"><de>TPS: Tastenbelegung %s</de><en>TPS: %s keybindings</en><jp>ツールポジション キー %s</jp></text>
-		<text name="TPS_KEYBINDINGS_ACTIVATED"><de>ausblenden</de><en>Show</en><jp>表示</jp></text>
-		<text name="TPS_KEYBINDINGS_DEACTIVATED"><de>anzeigen</de><en>Hide</en><jp>非表示</jp></text>
+<text name="TPS_MODE_CHANGED_TO_SET_PLAY"><de>TPS: Modus auf festlegen/abspielen geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+<text name="TPS_MODE_CHANGED_TO_RESET"><de>TPS: Modus auf zurücksetzen geändert.</de><en>TPS: Change mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
 
-		<text name="input_TPS_POSITION_1"><de>TPS: Anfahren oder Setzen der 1 Position.</de><en>TPS: Play or set the 1 position.</en><jp>ツールポジション1 セーブ/ロード</jp></text>
-		<text name="input_TPS_POSITION_2"><de>TPS: Anfahren oder Setzen der 2 Position.</de><en>TPS: Play or set the 2 position.</en><jp>ツールポジション2 セーブ/ロード</jp></text>
-		<text name="input_TPS_POSITION_3"><de>TPS: Anfahren oder Setzen der 3 Position.</de><en>TPS: Play or set the 3 position.</en><jp>ツールポジション3 セーブ/ロード</jp></text>
-		<text name="input_TPS_POSITION_4"><de>TPS: Anfahren oder Setzen der 4 Position.</de><en>TPS: Play or set the 4 position.</en><jp>ツールポジション4 セーブ/ロード</jp></text>	
-		<text name="input_TPS_CHANGE_MODE"><de>TPS: Ändert ausgewählten Modus.</de><en>TPS: Changes mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
-		<text name="input_TPS_SHOW_KEYBINDING"><de>TPS: Tastenbelegung ein-/ausblenden.</de><en>TPS: Toggle show Keybind.</en><jp>ツールポジション:キーバインド表示/非表示</jp></text>
-	</l10n>
+<text name="TPS_KEYBINDINGS_VISIBLE"><de>TPS: Tastenbelegung %s</de><en>TPS: %s keybindings</en><jp>ツールポジション キー %s</jp></text>
+<text name="TPS_KEYBINDINGS_ACTIVATED"><de>Ausblenden</de><en>Show</en><jp>表示</jp></text>
+<text name="TPS_KEYBINDINGS_DEACTIVATED"><de>Anzeigen</de><en>Hide</en><jp>非表示</jp></text>
+
+<text name="input_TPS_POSITION_1"><de>TPS: Abspielen oder Festlegen der 1 Position.</de><en>TPS: Play or set the 1 position.</en><jp>ツールポジション1 セーブ/ロード</jp></text>
+<text name="input_TPS_POSITION_2"><de>TPS: Abspielen oder Festlegen der 2 Position.</de><en>TPS: Play or set the 2 position.</en><jp>ツールポジション2 セーブ/ロード</jp></text>
+<text name="input_TPS_POSITION_3"><de>TPS: Abspielen oder Festlegen der 3 Position.</de><en>TPS: Play or set the 3 position.</en><jp>ツールポジション3 セーブ/ロード</jp></text>
+<text name="input_TPS_POSITION_4"><de>TPS: Abspielen oder Festlegen der 4 Position.</de><en>TPS: Play or set the 4 position.</en><jp>ツールポジション4 セーブ/ロード</jp></text>
+<text name="input_TPS_CHANGE_MODE"><de>TPS: Ändert ausgewählten Modus.</de><en>TPS: Changes mode.</en><jp>ツールポジション:モードチェンジ</jp></text>
+<text name="input_TPS_SHOW_KEYBINDING"><de>TPS: Tastenbelegung ein-/ausblenden.</de><en>TPS: Toggle show Keybind.</en><jp>ツールポジション:キーバインド表示/非表示</jp></text>
+</l10n> 
 	
 </modDesc>
