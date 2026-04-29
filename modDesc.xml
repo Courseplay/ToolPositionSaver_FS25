@@ -76,7 +76,7 @@ Linke Strg-Taste + 6
 </de>
 </description>
 
-	<iconFilename>icon_ToolPositionSaver.dds</iconFilename>
+	<iconFilename>icon_toolPositionSaver.dds</iconFilename>
     <multiplayer supported="true" />
 
 	<specializations>
