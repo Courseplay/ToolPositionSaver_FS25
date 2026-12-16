@@ -79,14 +79,21 @@ function ToolPositionSaver.registerEventListeners(vehicleType)
 end
 
 function ToolPositionSaver.registerFunctions(vehicleType)
+    SpecializationUtil.registerFunction(vehicleType, "getHasTpsPositions", ToolPositionSaver.getHasTpsPositions)
+    SpecializationUtil.registerFunction(vehicleType, "requestTpsPosition", ToolPositionSaver.requestTpsPosition)
+    SpecializationUtil.registerFunction(vehicleType, "stopTpsPosition", ToolPositionSaver.stopTpsPosition)
     --SpecializationUtil.registerFunction(vehicleType, "updateToolPositionStateActionEventState", ToolPositionSaver.updateActionEventState)
 end
 
 function ToolPositionSaver:onPreDetach()
+    local root = self.spec_toolPositionSaver.externalRoot or self.rootVehicle or self
+    if root.stopTpsPosition then root:stopTpsPosition() end
 	ToolPositionSaver.updateActionEventState(self)
 end
 
 function ToolPositionSaver:onPostAttach()
+    local root = self.rootVehicle or self
+    if root.stopTpsPosition then root:stopTpsPosition() end
 	ToolPositionSaver.updateActionEventState(self)
 end
 
@@ -313,6 +320,7 @@ end
 
 
 function ToolPositionSaver:setPosition(positionIx)
+    self:stopTpsPosition()
 	ToolPositionSaver.debugVehicle(self,"Set position %d.",positionIx)
 	local spec = self.spec_toolPositionSaver
 	spec.hasPositions[positionIx] = true
@@ -341,6 +349,7 @@ function ToolPositionSaver:onTpsSetPositions(positionIx)
 end
 
 function ToolPositionSaver:resetPosition(positionIx)
+    self:stopTpsPosition()
 	ToolPositionSaver.debugVehicle(self,"Reset position %d.",positionIx)
 	local spec = self.spec_toolPositionSaver
 	spec.hasPositions[positionIx] = false
@@ -360,7 +369,102 @@ function ToolPositionSaver:onTpsResetPositions(positionIx)
 	spec.positions[positionIx] = {}
 end
 
+--- External automation uses the same server-side playback as manual TPS.
+--- Ownership prevents a caller's cleanup from cancelling another playback.
+function ToolPositionSaver:getHasTpsPositions()
+    local found = false
+    for _, object in pairs(self:getChildVehicles()) do
+        local spec = object.spec_toolPositionSaver
+        local tools = object.spec_cylindered and object.spec_cylindered.movingTools
+        if spec and tools and #tools > 0 then
+            if object.isDeleted then return false end
+            found = true
+            for slot = 1, ToolPositionSaver.NUM_OF_POSITIONS do
+                if not spec.hasPositions or not spec.hasPositions[slot] then return false end
+                -- Only slot availability is replicated to clients. Actual targets
+                -- are validated and executed by the server.
+                if self.isServer then
+                    local positions = spec.positions and spec.positions[slot]
+                    if not positions or next(positions) == nil then return false end
+                    for index in ipairs(tools) do
+                        if not positions[index] then return false end
+                    end
+                end
+            end
+        end
+    end
+    return found
+end
+
+function ToolPositionSaver:stopTpsPosition(owner)
+    if not self.isServer then return end
+    local spec = self.spec_toolPositionSaver
+    local session = spec and spec.externalPlayback
+    if not session or (owner ~= nil and session.owner ~= owner) then return end
+    spec.externalPlayback = nil
+    for object in pairs(session.objects) do
+        local childSpec = object.spec_toolPositionSaver
+        if not object.isDeleted and childSpec and childSpec.externalRoot == self then
+            childSpec.currentPlayPositionIx = nil
+            childSpec.isDirty = false
+            childSpec.externalRoot = nil
+            for _, tool in ipairs(object.spec_cylindered.movingTools) do
+                tool.move = 0
+                Cylindered.setDirty(object, tool)
+            end
+            object:raiseDirtyFlags(object.spec_cylindered.cylinderedDirtyFlag)
+        end
+    end
+end
+
+---@return boolean accepted
+---@return boolean moving Includes the first tick before TPS has evaluated targets.
+function ToolPositionSaver:requestTpsPosition(slot, owner)
+    if not self.isServer or owner == nil or type(slot) ~= 'number' or slot % 1 ~= 0 or
+        slot < 1 or slot > ToolPositionSaver.NUM_OF_POSITIONS then return false, false end
+    local spec = self.spec_toolPositionSaver
+    local session = spec.externalPlayback
+    if session and session.owner ~= owner then return false, false end
+    if not self:getHasTpsPositions() then
+        self:stopTpsPosition(owner)
+        return false, false
+    end
+    local objects = {}
+    for _, object in pairs(self:getChildVehicles()) do
+        if object.spec_toolPositionSaver and object.spec_cylindered and #object.spec_cylindered.movingTools > 0 then
+            objects[object] = true
+        end
+    end
+    if session then
+        -- Never keep driving a detached tool through a retained reference.
+        for object in pairs(session.objects) do
+            if not objects[object] then self:stopTpsPosition(owner);return false, false end
+        end
+        for object in pairs(objects) do
+            if not session.objects[object] then self:stopTpsPosition(owner);return false, false end
+        end
+    end
+    if not session or session.slot ~= slot then
+        self:stopTpsPosition(owner)
+        session = {owner=owner, slot=slot, objects=objects}
+        spec.externalPlayback = session
+        for object in pairs(objects) do
+            object.spec_toolPositionSaver.externalRoot = self
+            SpecializationUtil.raiseEvent(object, "onTpsPlayPositions", slot)
+            object:raiseActive()
+        end
+        return true, true
+    end
+    local moving = false
+    for object in pairs(session.objects) do
+        object:raiseActive()
+        moving = moving or object.spec_toolPositionSaver.currentPlayPositionIx ~= nil
+    end
+    return true, moving
+end
+
 function ToolPositionSaver:playPosition(positionIx)
+    self:stopTpsPosition()
 	ToolPositionSaver.debugVehicle(self,"Play position %d.",positionIx)
 	ToolPositionSaver.updateActionEventState(self)
 	local childVehicles = self:getChildVehicles()
