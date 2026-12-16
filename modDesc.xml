@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<modDesc descVersion="108">
-    <version>1.0.0.0</version>
+<modDesc descVersion="117">
+    <version>1.0.0.1</version>
 	<author><![CDATA[Courseplay.devTeam]]></author>
 	<title>
 		<en>Tool Position Saver</en>
@@ -39,6 +39,9 @@ Left Control + 5
 Toggle show keybinds:
 Left Control + 6
 
+Changelog 1.0.0.1
+- Added CP Interface
+
 ]]>
 </en>
 <de>
@@ -71,6 +74,9 @@ Linke Strg-Taste + 5
 
 Tastenbelegung ein-/ausblenden:
 Linke Strg-Taste + 6
+
+Changelog 1.0.0.1
+- CP Interface hinzugefügt
 
 ]]>
 </de>
